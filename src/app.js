@@ -10,6 +10,7 @@ import usersRouter from "./routes/usersRoute.js";
 import orderRouter from "./routes/orderRoute.js";
 import categoriesRouter from "./routes/categoriesRoute.js";
 import cartRouter from "./routes/cartRoute.js";
+import wishlistRouter from "./routes/wishlistRoute.js";
 
 import adminProductRouter from "./routes/adminProductsRoute.js";
 import adminCategoriesRouter from "./routes/adminCategories.js";
@@ -45,6 +46,7 @@ app.use("/api/v1/products", productRouter);
 app.use("/api/v1/orders", orderRouter);
 app.use("/api/v1/category", categoriesRouter);
 app.use("/api/v1/cart", cartRouter);
+app.use("/api/v1/cart", wishlistRouter);
 
 //ADMIN ROUTES
 app.use("/api/v1/admin/users", adminUserMgtRouter);
