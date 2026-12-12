@@ -1,13 +1,18 @@
 import express from "express";
 import { order } from "../controllers/ordersController.js";
+import { authMiddleware } from "../middlewares/authMiddleware.js";
 
 const router = express.Router();
 
-router.route("/").get(order.getAllOrders).post(order.createOrder);
-router
-  .route("/:id")
-  .get(order.getOrder)
-  .patch(order.updateOrder)
-  .delete(order.deleteOrder);
+router.use(authMiddleware.authenticate);
+router.use(authMiddleware.authorise("user"));
+
+//USER PREVILEGES
+
+router.route("/").post(order.createMyOrder);
+
+router.route("/:id").get(order.getMyOrder);
+
+router.route("/:id/cancel").patch(order.updateMyOrder);
 
 export default router;

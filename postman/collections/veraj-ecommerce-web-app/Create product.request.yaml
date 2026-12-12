@@ -1,0 +1,20 @@
+$kind: http-request
+url: 127.0.0.1:8000/api/v1/admin/products
+method: POST
+headers:
+  Authorization: "{{bearer_token_0dns}}"
+body:
+  type: json
+  content: ""
+auth:
+  type: jwt
+  credentials:
+    algorithm: HS256
+    secret: ""
+    isSecretBase64Encoded: false
+    addTokenTo: header
+    payload: "{}"
+    queryParamKey: token
+    header: "{}"
+    headerPrefix: Bearer
+order: 3000

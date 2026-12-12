@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Gas Cylinders",
+    "description": "A wide range of domestic and commercial LPG gas cylinders in different capacities and sizes.",
+    "image": {
+      "url": "https://placehold.co/600x600?text=Gas+Cylinders",
+      "publicId": "veraj/categories/gas-cylinders"
+    },
+    "parentCategory": null,
+    "isActive": true
+  },
+  {
+    "name": "Gas Regulators",
+    "description": "Reliable gas pressure regulators designed to control gas flow safely and efficiently.",
+    "image": {
+      "url": "https://placehold.co/600x600?text=Gas+Regulators",
+      "publicId": "veraj/categories/gas-regulators"
+    },
+    "parentCategory": null,
+    "isActive": true
+  },
+  {
+    "name": "Gas Hoses",
+    "description": "Durable and flexible gas hoses suitable for connecting LPG cylinders to cooking appliances.",
+    "image": {
+      "url": "https://placehold.co/600x600?text=Gas+Hoses",
+      "publicId": "veraj/categories/gas-hoses"
+    },
+    "parentCategory": null,
+    "isActive": true
+  },
+  {
+    "name": "Gas Burners",
+    "description": "Efficient gas burners for home cooking, outdoor cooking and commercial kitchen applications.",
+    "image": {
+      "url": "https://placehold.co/600x600?text=Gas+Burners",
+      "publicId": "veraj/categories/gas-burners"
+    },
+    "parentCategory": null,
+    "isActive": true
+  },
+  {
+    "name": "Gas Cookers",
+    "description": "Quality gas cookers designed to provide convenient and efficient cooking for households and businesses.",
+    "image": {
+      "url": "https://placehold.co/600x600?text=Gas+Cookers",
+      "publicId": "veraj/categories/gas-cookers"
+    },
+    "parentCategory": null,
+    "isActive": true
+  },
+  {
+    "name": "Gas Refill Accessories",
+    "description": "Essential accessories and equipment used for LPG cylinder refilling and gas transfer operations.",
+    "image": {
+      "url": "https://placehold.co/600x600?text=Gas+Refill+Accessories",
+      "publicId": "veraj/categories/gas-refill-accessories"
+    },
+    "parentCategory": null,
+    "isActive": true
+  },
+  {
+    "name": "Gas Safety Equipment",
+    "description": "Safety devices and protective equipment designed to help detect, prevent and manage LPG gas leaks.",
+    "image": {
+      "url": "https://placehold.co/600x600?text=Gas+Safety",
+      "publicId": "veraj/categories/gas-safety-equipment"
+    },
+    "parentCategory": null,
+    "isActive": true
+  },
+  {
+    "name": "Gas Cylinder Stands",
+    "description": "Strong and stable stands and holders designed to support and securely position gas cylinders.",
+    "image": {
+      "url": "https://placehold.co/600x600?text=Cylinder+Stands",
+      "publicId": "veraj/categories/gas-cylinder-stands"
+    },
+    "parentCategory": null,
+    "isActive": true
+  },
+  {
+    "name": "Gas Valves and Connectors",
+    "description": "Gas valves, connectors and fittings for secure connections between LPG cylinders and appliances.",
+    "image": {
+      "url": "https://placehold.co/600x600?text=Gas+Valves",
+      "publicId": "veraj/categories/gas-valves-connectors"
+    },
+    "parentCategory": null,
+    "isActive": true
+  },
+  {
+    "name": "Gas Detectors",
+    "description": "LPG gas detection devices designed to alert users to potentially dangerous gas leaks.",
+    "image": {
+      "url": "https://placehold.co/600x600?text=Gas+Detectors",
+      "publicId": "veraj/categories/gas-detectors"
+    },
+    "parentCategory": null,
+    "isActive": true
+  }
+]

@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:4000/api/farms
+method: POST
+headers:
+  Authorization: "{{bearer_token_08oa}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"ownerId\": \"64500894-0857-423c-bacc-25923967b965\",\r
+
+    \    \"name\": \"johndoe ltd\",\r
+
+    \    \"location\": \"ogun\"\r
+
+    }"
+order: 8000

@@ -1,0 +1,29 @@
+$kind: http-request
+url: 127.0.0.1:8000/api/v1/admin/category
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Gas Cylinders\",\r
+
+    \    \"description\": \"A wide range of domestic and commercial LPG gas cylinders in different capacities and sizes.\",\r
+
+    \    \"image\": {\r
+
+    \      \"url\": \"https://placehold.co/600x600?text=Gas+Cylinders\",\r
+
+    \      \"publicId\": \"veraj/categories/gas-cylinders\"\r
+
+    \    },\r
+
+    \    \"parentCategory\": null,\r
+
+    \    \"isActive\": true\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{global}}"
+order: 1000

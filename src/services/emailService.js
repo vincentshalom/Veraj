@@ -1,11 +1,9 @@
 import nodemailer from "nodemailer";
 
-console.log("hello");
-
 // Create a transporter using SMTP
 export const transporter = nodemailer.createTransport({
   host: process.env.FAKE_HOST,
-  port: process.env.FAKE_PORT,
+  port: Number(process.env.FAKE_PORT),
   secure: false,
   auth: {
     user: process.env.FAKE_SMTP_USER,
@@ -13,48 +11,30 @@ export const transporter = nodemailer.createTransport({
   },
 });
 
-console.log(process.env.FAKE_SMTP_PASS);
-
-// const message = {
-//   from: "sender@server.com",
-//   to: "receiver@example.com",
-//   subject: "Hello World",
-//   text: "This is the plaintext version of the email.",
-//   html: "<p>This is the <strong>HTML version</strong> of the email.</p>",
-// };
-
-const sendEmail = async function (message) {
+export const sendEmail = async function (message) {
   try {
-    const info = await transporter.sendMail({
-      from: '"Example Team" <team@example.com>', // sender address
-      to: "alice@example.com, bob@example.com", // list of recipients
-      subject: "Hello", // subject line
-      text: "Hello world?", // plain text body
-      html: "<b>Hello world?</b>", // HTML body
-    });
+    const info = await transporter.sendMail(message);
 
     if (info.rejected.length > 0) {
       console.warn("Some recipients were rejected:", info.rejected);
     }
-
-    console.log("Message sent: %s", info.messageId);
-    // Preview URL is only available when using an Ethereal test account
-    console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
+    return info;
   } catch (error) {
-    switch (err.code) {
+    switch (error.code) {
       case "ECONNECTION":
       case "ETIMEDOUT":
-        console.error("Network error - retry later:", err.message);
+        console.error("Network error - retry later:", error.message);
         break;
       case "EAUTH":
-        console.error("Authentication failed:", err.message);
+        console.error("Authentication failed:", error.message);
         break;
       case "EENVELOPE":
-        // err.rejected is only present when every recipient was refused
-        console.error("Invalid envelope:", err.message, err.rejected || []);
+        // error.rejected is only present when every recipient was refused
+        console.error("Invalid envelope:", error.message, error.rejected || []);
         break;
       default:
-        console.error("Send failed:", err.message);
+        console.error("Send failed:", error.message);
     }
+    throw error;
   }
 };
