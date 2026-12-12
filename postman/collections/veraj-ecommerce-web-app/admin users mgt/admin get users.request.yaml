@@ -1,0 +1,10 @@
+$kind: http-request
+url: 127.0.0.1:8000/api/v1/admin/users
+method: GET
+headers:
+  Authorization: "{{bearer_token_05bc}}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{global}}"
+order: 1000

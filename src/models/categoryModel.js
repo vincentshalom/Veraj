@@ -21,12 +21,19 @@ const categorySchema = new mongoose.Schema(
     description: {
       type: String,
       trim: true,
+      required: [true, "Please provide a product description"],
       maxlength: [500, "Description cannot exceed 500 characters"],
     },
 
     image: {
-      url: String,
-      publicId: String,
+      url: {
+        type: String,
+        required: [true, "Image URL is required"],
+      },
+      publicId: {
+        type: String,
+        required: [true, "Image public ID is required"],
+      },
     },
 
     parentCategory: {

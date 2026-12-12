@@ -6,8 +6,7 @@ const router = express.Router();
 
 router.post("/signup", auth.signup);
 router.post("/login", auth.login);
-router.post("/logout", auth.logout);
 router.post("/forgot-password", auth.forgotPassword);
-router.post("/reset-password", auth.resetPassword);
+router.post("/reset-password/:token", auth.resetPassword);
 
 export default router;

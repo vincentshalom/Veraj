@@ -1,0 +1,4 @@
+name: veraj dev env
+values:
+  - key: global
+    secret: true

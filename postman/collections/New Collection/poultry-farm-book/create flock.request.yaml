@@ -1,0 +1,21 @@
+$kind: http-request
+url: http://localhost:4000/api/flocks
+method: POST
+headers:
+  Authorization: "{{bearer_token_08oa}}"
+body:
+  type: json
+  content: "{\r
+
+    \"farmId\": \"d1cf3deb-3de5-4c17-bea1-0a4a12b6e54f\",\r
+
+    \"birdTypeId\": \"LAYERS\",\r
+
+    \"name\": \"poultry\",\r
+
+    \"quantity\": 10,\r
+
+    \"startDate\": \"2026-11-29T09:41:15.586Z\"\r
+
+    }"
+order: 1000

@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import validator from "validator";
 import bcrypt from "bcrypt";
+import crypto from "crypto";
 
 const userSchema = new mongoose.Schema(
   {
@@ -43,7 +44,7 @@ const userSchema = new mongoose.Schema(
         mssage:
           "Password must be at least 8 characters long and include an uppercase letter, lowercase letter, number, and symbol",
       },
-      select: false,
+      // select: false,
     },
     role: {
       type: String,
@@ -58,6 +59,7 @@ const userSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+//Signup: Encrypt user password on acct creation
 userSchema.pre("save", async function () {
   //check if this document is new
   if (!this.isNew) {
@@ -65,7 +67,7 @@ userSchema.pre("save", async function () {
   }
 
   //check if the the password has been previously modfied
-  if (this.isModified("password")) return;
+  if (!this.isModified("password")) return;
 
   //hash password
   this.password = await bcrypt.hash(this.password, 14);
@@ -75,5 +77,26 @@ userSchema.pre("save", async function () {
 userSchema.methods.correctPassword = async function (plain, encrpted) {
   return await bcrypt.compare(plain, encrpted);
 };
+
+//authenticate
+userSchema.methods.passwordChangedAfterTokenIssued = function (iat) {
+  if (!this.passwordChangedAt) return false;
+
+  const changedTimestamp = parseInt(this.passwordChangedAt.getTime() / 1000);
+  return changedTimestamp > iat;
+};
+
+//forgot-password
+userSchema.methods.forgotPasswordHandler = function () {
+  const token = crypto.hash(64).toString("hex");
+  this.passwordResetToken = crypto
+    .createHash("sha256")
+    .update(token)
+    .digest("hex");
+  this.passwordResetTokenExpiresIn = Date.now() + 10 * 60 * 1000;
+  return token;
+};
+
+//
 
 export const User = mongoose.model("User", userSchema);

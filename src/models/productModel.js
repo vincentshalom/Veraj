@@ -4,6 +4,7 @@ const productSchema = new mongoose.Schema(
   {
     name: {
       type: String,
+      unique: true,
       required: [true, "Product name is required"],
       trim: true,
       minlength: [2, "Product name must be at least 2 characters"],
@@ -25,6 +26,7 @@ const productSchema = new mongoose.Schema(
 
     discountPrice: {
       type: Number,
+      default: null,
       min: [0, "Discount price cannot be negative"],
       validate: {
         validator: function (value) {
@@ -40,19 +42,33 @@ const productSchema = new mongoose.Schema(
       required: [true, "Product category is required"],
     },
 
-    images: [
-      {
-        url: {
-          type: String,
-          required: true,
+    images: {
+      type: [
+        {
+          url: {
+            type: String,
+            required: [true, "Image URL is required"],
+            trim: true,
+          },
+
+          publicId: {
+            type: String,
+            trim: true,
+          },
+
+          isPrimary: {
+            type: Boolean,
+            default: false,
+          },
         },
-        publicId: String,
-        isPrimary: {
-          type: Boolean,
-          default: false,
+      ],
+      validate: {
+        validator: function (images) {
+          return images.length > 0;
         },
+        message: "A product must have at least one image",
       },
-    ],
+    },
 
     stock: {
       type: Number,
@@ -66,7 +82,6 @@ const productSchema = new mongoose.Schema(
       default: true,
     },
   },
-
   {
     timestamps: true,
   },

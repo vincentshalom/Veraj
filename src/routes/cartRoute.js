@@ -7,9 +7,12 @@ const router = express.Router();
 router.use(authMiddleware.authenticate);
 router.use(authMiddleware.authorise("user"));
 
-router.route("/").post(cart.createCart);
 router
-  .route("/:id")
+  .route("/")
   .get(cart.getCart)
-  .patch(cart.updateCart)
+  .post(cart.createCart)
   .delete(cart.deleteCart);
+
+router.route("/item/:productId").patch(cart.updateItem).delete(cart.deleteItem);
+
+export default router;

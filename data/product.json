@@ -1,0 +1,172 @@
+[
+  {
+    "name": "Wireless Noise-Canceling Headphones",
+    "description": "Over-ear Bluetooth 5.3 headphones featuring active noise cancellation, 40-hour battery life, and plush memory foam ear cushions.",
+    "price": 85000,
+    "discountPrice": 72000,
+    "category": "6746f1a2b3c4d5e6f7a8b901",
+    "images": [
+      {
+        "url": "https://cloudinary.com",
+        "publicId": "products/headphones-main",
+        "isPrimary": true
+      },
+      {
+        "url": "https://cloudinary.com",
+        "publicId": "products/headphones-side",
+        "isPrimary": false
+      }
+    ],
+    "stock": 25,
+    "isActive": true
+  },
+  {
+    "name": "Minimalist Leather Crossbody Bag",
+    "description": "Handcrafted full-grain leather crossbody bag with adjustable strap, brass hardware, and multiple interior compartments for daily essentials.",
+    "price": 42000,
+    "discountPrice": null,
+    "category": "6746f1a2b3c4d5e6f7a8b902",
+    "images": [
+      {
+        "url": "https://cloudinary.com",
+        "publicId": "products/leather-bag-main",
+        "isPrimary": true
+      }
+    ],
+    "stock": 14,
+    "isActive": true
+  },
+  {
+    "name": "Stainless Steel Insulated Flask 1L",
+    "description": "Double-walled vacuum-insulated water bottle that keeps drinks cold for 24 hours or hot for 12 hours with a leak-proof bamboo lid.",
+    "price": 15500,
+    "discountPrice": 12900,
+    "category": "6746f1a2b3c4d5e6f7a8b903",
+    "images": [
+      {
+        "url": "https://cloudinary.com",
+        "publicId": "products/steel-flask-main",
+        "isPrimary": true
+      }
+    ],
+    "stock": 60,
+    "isActive": true
+  },
+  {
+    "name": "Mechanical RGB Gaming Keyboard",
+    "description": "Compact 75% mechanical keyboard with hot-swappable tactile switches, aluminum frame, and customizable per-key RGB backlighting.",
+    "price": 68000,
+    "discountPrice": 59500,
+    "category": "6746f1a2b3c4d5e6f7a8b901",
+    "images": [
+      {
+        "url": "https://cloudinary.com",
+        "publicId": "products/mech-keyboard-main",
+        "isPrimary": true
+      }
+    ],
+    "stock": 18,
+    "isActive": true
+  },
+  {
+    "name": "Organic Shea Butter Body Cream",
+    "description": "Rich, deeply moisturizing body butter formulated with unrefined West African shea butter, coconut oil, and vitamin E for dry skin.",
+    "price": 8500,
+    "discountPrice": null,
+    "category": "6746f1a2b3c4d5e6f7a8b904",
+    "images": [
+      {
+        "url": "https://cloudinary.com",
+        "publicId": "products/shea-cream-main",
+        "isPrimary": true
+      }
+    ],
+    "stock": 45,
+    "isActive": true
+  },
+  {
+    "name": "Men's Classic Linen Casual Shirt",
+    "description": "Breathable 100% pure linen button-down shirt tailored for a relaxed fit, ideal for warm weather and smart-casual occasions.",
+    "price": 24000,
+    "discountPrice": 19500,
+    "category": "6746f1a2b3c4d5e6f7a8b905",
+    "images": [
+      {
+        "url": "https://cloudinary.com",
+        "publicId": "products/linen-shirt-main",
+        "isPrimary": true
+      },
+      {
+        "url": "https://cloudinary.com",
+        "publicId": "products/linen-shirt-detail",
+        "isPrimary": false
+      }
+    ],
+    "stock": 32,
+    "isActive": true
+  },
+  {
+    "name": "Smart Fitness Watch Pro",
+    "description": "AMOLED touchscreen smartwatch with heart rate monitoring, SpO2 tracking, built-in GPS, and 10-day battery life.",
+    "price": 55000,
+    "discountPrice": 48000,
+    "category": "6746f1a2b3c4d5e6f7a8b901",
+    "images": [
+      {
+        "url": "https://cloudinary.com",
+        "publicId": "products/smart-watch-main",
+        "isPrimary": true
+      }
+    ],
+    "stock": 10,
+    "isActive": true
+  },
+  {
+    "name": "Ceramic Pour-Over Coffee Dripper Set",
+    "description": "Ribbed ceramic coffee dripper paired with a 600ml borosilicate glass server for brewing clean, flavorful pour-over coffee.",
+    "price": 22000,
+    "discountPrice": 0,
+    "category": "6746f1a2b3c4d5e6f7a8b903",
+    "images": [
+      {
+        "url": "https://cloudinary.com",
+        "publicId": "products/coffee-set-main",
+        "isPrimary": true
+      }
+    ],
+    "stock": 0,
+    "isActive": false
+  },
+  {
+    "name": "Ergonomic Mesh Office Chair",
+    "description": "Adjustable lumbar support desk chair with breathable mesh backrest, 3D armrests, and smooth-rolling casters for all-day comfort.",
+    "price": 145000,
+    "discountPrice": 129000,
+    "category": "6746f1a2b3c4d5e6f7a8b906",
+    "images": [
+      {
+        "url": "https://cloudinary.com",
+        "publicId": "products/office-chair-main",
+        "isPrimary": true
+      }
+    ],
+    "stock": 7,
+    "isActive": true
+  },
+  {
+    "name": "Portable 20000mAh Fast Power Bank",
+    "description": "High-capacity USB-C PD 30W power bank capable of charging smartphones and tablets simultaneously with an LED battery percentage display.",
+    "price": 28000,
+    "discountPrice": 24500,
+    "category": "6746f1a2b3c4d5e6f7a8b901",
+    "images": [
+      {
+        "url": "https://cloudinary.com",
+        "publicId": "products/power-bank-main",
+        "isPrimary": true
+      }
+    ],
+    "stock": 50,
+    "isActive": true
+  }
+]

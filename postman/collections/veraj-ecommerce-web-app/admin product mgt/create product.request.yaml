@@ -1,0 +1,51 @@
+$kind: http-request
+url: 127.0.0.1:8000/api/v1/admin/products
+method: POST
+body:
+  type: json
+  content: " {\r
+
+    \    \"name\": \"Wireless Noise-Canceling Headphones\",\r
+
+    \    \"description\": \"Over-ear Bluetooth 5.3 headphones featuring active noise cancellation, 40-hour battery life, and plush memory foam ear cushions.\",\r
+
+    \    \"price\": 85000,\r
+
+    \    \"discountPrice\": 72000,\r
+
+    \    \"category\": \"6746f1a2b3c4d5e6f7a8b901\",\r
+
+    \    \"images\": [\r
+
+    \      {\r
+
+    \        \"url\": \"https://cloudinary.com\",\r
+
+    \        \"publicId\": \"products/headphones-main\",\r
+
+    \        \"isPrimary\": true\r
+
+    \      },\r
+
+    \      {\r
+
+    \        \"url\": \"https://cloudinary.com\",\r
+
+    \        \"publicId\": \"products/headphones-side\",\r
+
+    \        \"isPrimary\": false\r
+
+    \      }\r
+
+    \    ],\r
+
+    \    \"stock\": 25,\r
+
+    \    \"isActive\": true\r
+
+    \  }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{global}}"
+order: 1000

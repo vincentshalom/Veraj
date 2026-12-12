@@ -3,6 +3,9 @@ const callDevErrorHandler = function (error, res) {
     status: error.status,
     message: error.message,
     error: error.stack,
+    ...(error instanceof AggregateError && {
+      errors: error.errors.map((err) => err.message),
+    }),
   });
 };
 
@@ -11,6 +14,9 @@ const callProdErrorHandler = function (error, res) {
     res.status(error.statusCode).json({
       status: error.status,
       message: error.message,
+      ...(error instanceof AggregateError && {
+        errors: error.errors.map((err) => err.message),
+      }),
     });
   } else {
     res.status(500).json({
