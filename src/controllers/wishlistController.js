@@ -1,10 +1,17 @@
 import { AppError } from "../utils/AppError.js";
+import wishListModel from "../models/wishlistModel.js";
 
-const getWishList = async function () {};
-const getWishListItem = async function () {};
-const addItemToWishlist = async function () {};
-const removeItemFromWishList = async function () {};
-const clearWishList = async function () {};
+const getWishList = async function (req, res, next) {
+  try {
+  } catch (error) {
+    console.log(error);
+    next(error);
+  }
+};
+const getWishListItem = async function (req, res, next) {};
+const addItemToWishlist = async function (req, res, next) {};
+const removeItemFromWishList = async function (req, res, next) {};
+const clearWishList = async function (req, res, next) {};
 
 export const wishlistController = {
   getWishList,
