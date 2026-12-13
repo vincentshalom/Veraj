@@ -3,6 +3,7 @@ import wishListModel from "../models/wishlistModel.js";
 
 const getWishList = async function (req, res, next) {
   try {
+    const wishList = await wishListModel();
   } catch (error) {
     console.log(error);
     next(error);

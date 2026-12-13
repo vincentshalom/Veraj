@@ -17,6 +17,7 @@ import adminCategoriesRouter from "./routes/adminCategories.js";
 import adminOrderRouter from "./routes/adminOrderRoute.js";
 import adminCartRouter from "./routes/adminCartRoute.js";
 import adminUserMgtRouter from "./routes/adminUserMgtRoute.js";
+import adminWishlistMgtRouter from "./routes/adminWishlistRoute.js";
 
 import paymentRouter from "./routes/paymentRoute.js";
 import healthCheckRouter from "./routes/healthCheckRoute.js";
@@ -54,6 +55,7 @@ app.use("/api/v1/admin/products", adminProductRouter);
 app.use("/api/v1/admin/orders", adminOrderRouter);
 app.use("/api/v1/admin/category", adminCategoriesRouter);
 app.use("/api/v1/admin/cart", adminCartRouter);
+app.use("/api/v1/admin/wishlist", adminWishlistMgtRouter);
 
 //PAYSTACK PAYMENT ROUTES
 app.use("/api/v1/payments", paymentRouter);
