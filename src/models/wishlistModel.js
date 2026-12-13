@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import { Product } from "./productModel.js";
 
 const wishlistItemSchema = new mongoose.Schema(
   {
@@ -30,4 +29,4 @@ const wishlistSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-export const wishListModel = mongoose.model("Wishlist", itemSchema);
+export const wishListModel = mongoose.model("Wishlist", wishlistSchema);
