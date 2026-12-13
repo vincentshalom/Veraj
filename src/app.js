@@ -46,7 +46,7 @@ app.use("/api/v1/products", productRouter);
 app.use("/api/v1/orders", orderRouter);
 app.use("/api/v1/category", categoriesRouter);
 app.use("/api/v1/cart", cartRouter);
-app.use("/api/v1/cart", wishlistRouter);
+app.use("/api/v1/wishlist", wishlistRouter);
 
 //ADMIN ROUTES
 app.use("/api/v1/admin/users", adminUserMgtRouter);
