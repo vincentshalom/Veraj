@@ -1,4 +1,5 @@
 import { AppError } from "../utils/AppError.js";
+import wishListModel from "../models/wishlistModel.js";
 
 const getWishList = async function (req, res, next) {
   try {
