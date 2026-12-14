@@ -1,19 +1,16 @@
 import mongoose from "mongoose";
 
-const wishlistItemSchema = new mongoose.Schema(
-  {
-    product: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Product",
-      required: true,
-    },
-    addedAt: {
-      type: Date,
-      default: Date.now,
-    },
+const wishlistItemSchema = new mongoose.Schema({
+  product: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Product",
+    required: true,
   },
-  { _id: false },
-);
+  addedAt: {
+    type: Date,
+    default: Date.now,
+  },
+});
 
 const wishlistSchema = new mongoose.Schema(
   {
@@ -23,10 +20,12 @@ const wishlistSchema = new mongoose.Schema(
       unique: true,
       required: true,
     },
-    items: [wishlistItemSchema],
-    default: [],
+    items: {
+      type: [wishlistItemSchema],
+      default: [],
+    },
   },
   { timestamps: true },
 );
 
-export const wishListModel = mongoose.model("Wishlist", wishlistSchema);
+export const WishListModel = mongoose.model("Wishlist", wishlistSchema);

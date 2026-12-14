@@ -14,7 +14,7 @@ router
   .delete(wishlistController.clearWishList);
 
 router
-  .route("/:id")
+  .route("/item/:id")
   .get(wishlistController.getWishListItem)
   .delete(wishlistController.removeItemFromWishList);
 
