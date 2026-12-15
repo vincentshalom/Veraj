@@ -28,4 +28,4 @@ const wishlistSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-export const WishListModel = mongoose.model("Wishlist", wishlistSchema);
+export const Wishlist = mongoose.model("Wishlist", wishlistSchema);

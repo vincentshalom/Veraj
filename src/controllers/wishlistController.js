@@ -1,12 +1,12 @@
 import mongoose from "mongoose";
 
 import { AppError } from "../utils/AppError.js";
-import { WishListModel } from "../models/wishlistModel.js";
+import { Wishlist } from "../models/wishlistModel.js";
 import { Product } from "../models/productModel.js";
 
 const getWishList = async function (req, res, next) {
   try {
-    let wishlist = await WishListModel.findOne({ user: req.user._id }).populate(
+    let wishlist = await Wishlist.findOne({ user: req.user._id }).populate(
       "items.product",
     );
 
@@ -37,7 +37,7 @@ const getWishListItem = async function (req, res, next) {
       return next(new AppError("ID does not exist", 404));
     }
 
-    const wishlist = await WishListModel.findOne({
+    const wishlist = await Wishlist.findOne({
       user: req.user._id,
     }).populate("items.product");
 
@@ -92,10 +92,10 @@ const addItemToWishlist = async function (req, res, next) {
       return next(new AppError("Product not found", 404));
     }
 
-    let wishlist = await WishListModel.findOne({ user: req.user._id });
+    let wishlist = await Wishlist.findOne({ user: req.user._id });
 
     if (!wishlist) {
-      wishlist = new WishListModel({ user: req.user._id, items: [] });
+      wishlist = new Wishlist({ user: req.user._id, items: [] });
     }
 
     const itemExists = wishlist.items.some(
@@ -129,7 +129,7 @@ const removeItemFromWishList = async function (req, res, next) {
       return next(new AppError("Invalid product ID", 400));
     }
 
-    let wishlist = await WishListModel.findOne({ user: req.user._id });
+    let wishlist = await Wishlist.findOne({ user: req.user._id });
 
     if (!wishlist) {
       return next(new AppError("Wishlist not found", 404));
@@ -160,7 +160,7 @@ const removeItemFromWishList = async function (req, res, next) {
 
 const clearWishList = async function (req, res, next) {
   try {
-    const wishlist = await WishListModel.findOneAndUpdate(
+    const wishlist = await Wishlist.findOneAndUpdate(
       { user: req.user._id },
       { $set: { items: [] } },
       { new: true },
