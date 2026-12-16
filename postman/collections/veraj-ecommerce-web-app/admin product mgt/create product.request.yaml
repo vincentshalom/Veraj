@@ -2,50 +2,51 @@ $kind: http-request
 url: 127.0.0.1:8000/api/v1/admin/products
 method: POST
 body:
-  type: json
-  content: " {\r
-
-    \    \"name\": \"Wireless Noise-Canceling Headphones\",\r
-
-    \    \"description\": \"Over-ear Bluetooth 5.3 headphones featuring active noise cancellation, 40-hour battery life, and plush memory foam ear cushions.\",\r
-
-    \    \"price\": 85000,\r
-
-    \    \"discountPrice\": 72000,\r
-
-    \    \"category\": \"6746f1a2b3c4d5e6f7a8b901\",\r
-
-    \    \"images\": [\r
-
-    \      {\r
-
-    \        \"url\": \"https://cloudinary.com\",\r
-
-    \        \"publicId\": \"products/headphones-main\",\r
-
-    \        \"isPrimary\": true\r
-
-    \      },\r
-
-    \      {\r
-
-    \        \"url\": \"https://cloudinary.com\",\r
-
-    \        \"publicId\": \"products/headphones-side\",\r
-
-    \        \"isPrimary\": false\r
-
-    \      }\r
-
-    \    ],\r
-
-    \    \"stock\": 25,\r
-
-    \    \"isActive\": true\r
-
-    \  }"
+  type: formdata
+  content:
+    - type: text
+      key: name
+      value: Double Burner Table Gas Cooker
+      description: ""
+      disabled: false
+    - type: text
+      key: description
+      value: A compact double burner gas cooker designed for everyday household cooking. Features independent burner controls and a sturdy metal body.
+      description: ""
+      disabled: false
+    - type: text
+      key: price
+      value: "32000"
+      description: ""
+      disabled: false
+    - type: text
+      key: discountPrice
+      value: "29500"
+      description: ""
+      disabled: false
+    - type: text
+      key: category
+      value: 6b21304162cd54d00aa062ee
+      description: ""
+      disabled: false
+    - type: file
+      key: image
+      src:
+        - /C:/Users/HP/Desktop/Veraj/public/double burner.jpeg
+      description: ""
+      disabled: false
+    - type: text
+      key: stock
+      value: "30"
+      description: ""
+      disabled: false
+    - type: text
+      key: isActive
+      value: "true"
+      description: ""
+      disabled: false
 auth:
   type: bearer
   credentials:
-    token: "{{global}}"
+    token: "{{token}}"
 order: 1000

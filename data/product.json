@@ -1,120 +1,78 @@
 [
   {
-    "name": "Wireless Noise-Canceling Headphones",
-    "description": "Over-ear Bluetooth 5.3 headphones featuring active noise cancellation, 40-hour battery life, and plush memory foam ear cushions.",
+    "name": "12.5kg Premium Steel Gas Cylinder",
+    "description": "A durable 12.5kg steel LPG gas cylinder designed for domestic cooking. Features a corrosion-resistant finish, sturdy construction and a reliable valve connection.",
+    "price": 45000,
+    "discountPrice": 42000,
+    "category": "650a10000000000000000001",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=12.5kg+Gas+Cylinder",
+        "publicId": "veraj/products/12-5kg-gas-cylinder",
+        "isPrimary": true
+      }
+    ],
+    "stock": 35,
+    "isActive": true
+  },
+  {
+    "name": "6kg Portable LPG Gas Cylinder",
+    "description": "A compact and portable 6kg LPG gas cylinder suitable for small households, outdoor cooking and people who need a lightweight gas storage solution.",
+    "price": 28000,
+    "discountPrice": 26000,
+    "category": "650a10000000000000000001",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=6kg+Gas+Cylinder",
+        "publicId": "veraj/products/6kg-gas-cylinder",
+        "isPrimary": true
+      }
+    ],
+    "stock": 42,
+    "isActive": true
+  },
+  {
+    "name": "25kg Heavy Duty LPG Gas Cylinder",
+    "description": "A high-capacity LPG gas cylinder suitable for restaurants, commercial kitchens and businesses with higher daily cooking requirements.",
     "price": 85000,
-    "discountPrice": 72000,
-    "category": "6746f1a2b3c4d5e6f7a8b901",
+    "discountPrice": 80000,
+    "category": "650a10000000000000000001",
     "images": [
       {
-        "url": "https://cloudinary.com",
-        "publicId": "products/headphones-main",
+        "url": "https://placehold.co/800x800?text=25kg+Gas+Cylinder",
+        "publicId": "veraj/products/25kg-gas-cylinder",
         "isPrimary": true
-      },
-      {
-        "url": "https://cloudinary.com",
-        "publicId": "products/headphones-side",
-        "isPrimary": false
       }
     ],
-    "stock": 25,
+    "stock": 15,
     "isActive": true
   },
   {
-    "name": "Minimalist Leather Crossbody Bag",
-    "description": "Handcrafted full-grain leather crossbody bag with adjustable strap, brass hardware, and multiple interior compartments for daily essentials.",
-    "price": 42000,
+    "name": "3kg Mini Camping Gas Cylinder",
+    "description": "A lightweight 3kg gas cylinder suitable for portable cooking, outdoor activities and compact domestic cooking setups.",
+    "price": 19000,
     "discountPrice": null,
-    "category": "6746f1a2b3c4d5e6f7a8b902",
+    "category": "650a10000000000000000001",
     "images": [
       {
-        "url": "https://cloudinary.com",
-        "publicId": "products/leather-bag-main",
+        "url": "https://placehold.co/800x800?text=3kg+Mini+Cylinder",
+        "publicId": "veraj/products/3kg-mini-cylinder",
         "isPrimary": true
       }
     ],
-    "stock": 14,
+    "stock": 28,
     "isActive": true
   },
   {
-    "name": "Stainless Steel Insulated Flask 1L",
-    "description": "Double-walled vacuum-insulated water bottle that keeps drinks cold for 24 hours or hot for 12 hours with a leak-proof bamboo lid.",
-    "price": 15500,
-    "discountPrice": 12900,
-    "category": "6746f1a2b3c4d5e6f7a8b903",
+    "name": "50kg Commercial LPG Gas Cylinder",
+    "description": "A large-capacity LPG cylinder designed for commercial kitchens, hotels, restaurants and other high-volume cooking environments.",
+    "price": 145000,
+    "discountPrice": 138000,
+    "category": "650a10000000000000000001",
     "images": [
       {
-        "url": "https://cloudinary.com",
-        "publicId": "products/steel-flask-main",
-        "isPrimary": true
-      }
-    ],
-    "stock": 60,
-    "isActive": true
-  },
-  {
-    "name": "Mechanical RGB Gaming Keyboard",
-    "description": "Compact 75% mechanical keyboard with hot-swappable tactile switches, aluminum frame, and customizable per-key RGB backlighting.",
-    "price": 68000,
-    "discountPrice": 59500,
-    "category": "6746f1a2b3c4d5e6f7a8b901",
-    "images": [
-      {
-        "url": "https://cloudinary.com",
-        "publicId": "products/mech-keyboard-main",
-        "isPrimary": true
-      }
-    ],
-    "stock": 18,
-    "isActive": true
-  },
-  {
-    "name": "Organic Shea Butter Body Cream",
-    "description": "Rich, deeply moisturizing body butter formulated with unrefined West African shea butter, coconut oil, and vitamin E for dry skin.",
-    "price": 8500,
-    "discountPrice": null,
-    "category": "6746f1a2b3c4d5e6f7a8b904",
-    "images": [
-      {
-        "url": "https://cloudinary.com",
-        "publicId": "products/shea-cream-main",
-        "isPrimary": true
-      }
-    ],
-    "stock": 45,
-    "isActive": true
-  },
-  {
-    "name": "Men's Classic Linen Casual Shirt",
-    "description": "Breathable 100% pure linen button-down shirt tailored for a relaxed fit, ideal for warm weather and smart-casual occasions.",
-    "price": 24000,
-    "discountPrice": 19500,
-    "category": "6746f1a2b3c4d5e6f7a8b905",
-    "images": [
-      {
-        "url": "https://cloudinary.com",
-        "publicId": "products/linen-shirt-main",
-        "isPrimary": true
-      },
-      {
-        "url": "https://cloudinary.com",
-        "publicId": "products/linen-shirt-detail",
-        "isPrimary": false
-      }
-    ],
-    "stock": 32,
-    "isActive": true
-  },
-  {
-    "name": "Smart Fitness Watch Pro",
-    "description": "AMOLED touchscreen smartwatch with heart rate monitoring, SpO2 tracking, built-in GPS, and 10-day battery life.",
-    "price": 55000,
-    "discountPrice": 48000,
-    "category": "6746f1a2b3c4d5e6f7a8b901",
-    "images": [
-      {
-        "url": "https://cloudinary.com",
-        "publicId": "products/smart-watch-main",
+        "url": "https://placehold.co/800x800?text=50kg+Commercial+Cylinder",
+        "publicId": "veraj/products/50kg-commercial-cylinder",
         "isPrimary": true
       }
     ],
@@ -122,51 +80,259 @@
     "isActive": true
   },
   {
-    "name": "Ceramic Pour-Over Coffee Dripper Set",
-    "description": "Ribbed ceramic coffee dripper paired with a 600ml borosilicate glass server for brewing clean, flavorful pour-over coffee.",
-    "price": 22000,
-    "discountPrice": 0,
-    "category": "6746f1a2b3c4d5e6f7a8b903",
+    "name": "Double Burner Table Gas Cooker",
+    "description": "A compact double burner gas cooker designed for everyday household cooking. Features independent burner controls and a sturdy metal body.",
+    "price": 32000,
+    "discountPrice": 29500,
+    "category": "650a10000000000000000002",
     "images": [
       {
-        "url": "https://cloudinary.com",
-        "publicId": "products/coffee-set-main",
+        "url": "https://placehold.co/800x800?text=Double+Burner+Cooker",
+        "publicId": "veraj/products/double-burner-cooker",
         "isPrimary": true
       }
     ],
-    "stock": 0,
-    "isActive": false
-  },
-  {
-    "name": "Ergonomic Mesh Office Chair",
-    "description": "Adjustable lumbar support desk chair with breathable mesh backrest, 3D armrests, and smooth-rolling casters for all-day comfort.",
-    "price": 145000,
-    "discountPrice": 129000,
-    "category": "6746f1a2b3c4d5e6f7a8b906",
-    "images": [
-      {
-        "url": "https://cloudinary.com",
-        "publicId": "products/office-chair-main",
-        "isPrimary": true
-      }
-    ],
-    "stock": 7,
+    "stock": 30,
     "isActive": true
   },
   {
-    "name": "Portable 20000mAh Fast Power Bank",
-    "description": "High-capacity USB-C PD 30W power bank capable of charging smartphones and tablets simultaneously with an LED battery percentage display.",
-    "price": 28000,
-    "discountPrice": 24500,
-    "category": "6746f1a2b3c4d5e6f7a8b901",
+    "name": "Single Burner Portable Gas Cooker",
+    "description": "A lightweight single burner gas cooker suitable for students, small apartments, outdoor cooking and compact kitchen spaces.",
+    "price": 14500,
+    "discountPrice": 13000,
+    "category": "650a10000000000000000002",
     "images": [
       {
-        "url": "https://cloudinary.com",
-        "publicId": "products/power-bank-main",
+        "url": "https://placehold.co/800x800?text=Single+Burner+Cooker",
+        "publicId": "veraj/products/single-burner-cooker",
         "isPrimary": true
       }
     ],
     "stock": 50,
+    "isActive": true
+  },
+  {
+    "name": "Three Burner Stainless Steel Gas Cooker",
+    "description": "A three burner stainless steel tabletop gas cooker offering additional cooking space for families and busy kitchens.",
+    "price": 48000,
+    "discountPrice": 45000,
+    "category": "650a10000000000000000002",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=Three+Burner+Cooker",
+        "publicId": "veraj/products/three-burner-cooker",
+        "isPrimary": true
+      }
+    ],
+    "stock": 18,
+    "isActive": true
+  },
+  {
+    "name": "Automatic Gas Pressure Regulator",
+    "description": "A gas pressure regulator designed to maintain a controlled gas supply from an LPG cylinder to compatible cooking appliances.",
+    "price": 8500,
+    "discountPrice": 7500,
+    "category": "650a10000000000000000003",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=Automatic+Gas+Regulator",
+        "publicId": "veraj/products/automatic-gas-regulator",
+        "isPrimary": true
+      }
+    ],
+    "stock": 65,
+    "isActive": true
+  },
+  {
+    "name": "Heavy Duty Brass Gas Regulator",
+    "description": "A robust brass gas regulator designed for compatible LPG cylinder connections. Provides reliable gas flow control for domestic cooking applications.",
+    "price": 12500,
+    "discountPrice": 11500,
+    "category": "650a10000000000000000003",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=Brass+Gas+Regulator",
+        "publicId": "veraj/products/brass-gas-regulator",
+        "isPrimary": true
+      }
+    ],
+    "stock": 32,
+    "isActive": true
+  },
+  {
+    "name": "Standard LPG Gas Hose 2 Metres",
+    "description": "A 2-metre LPG-compatible gas hose designed to connect suitable gas cylinders to compatible cooking appliances. Installation and compatibility checks are recommended.",
+    "price": 6500,
+    "discountPrice": 6000,
+    "category": "650a10000000000000000004",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=2m+Gas+Hose",
+        "publicId": "veraj/products/2m-gas-hose",
+        "isPrimary": true
+      }
+    ],
+    "stock": 80,
+    "isActive": true
+  },
+  {
+    "name": "Premium Reinforced LPG Gas Hose",
+    "description": "A reinforced LPG-compatible gas hose designed for suitable domestic gas installations. Offers flexibility and durability when installed according to manufacturer specifications.",
+    "price": 9500,
+    "discountPrice": 8800,
+    "category": "650a10000000000000000004",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=Reinforced+Gas+Hose",
+        "publicId": "veraj/products/reinforced-gas-hose",
+        "isPrimary": true
+      }
+    ],
+    "stock": 45,
+    "isActive": true
+  },
+  {
+    "name": "Gas Cylinder Safety Lock",
+    "description": "A compatible gas cylinder safety locking accessory designed to help prevent unauthorized operation of selected cylinder valve systems.",
+    "price": 4500,
+    "discountPrice": null,
+    "category": "650a10000000000000000005",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=Cylinder+Safety+Lock",
+        "publicId": "veraj/products/cylinder-safety-lock",
+        "isPrimary": true
+      }
+    ],
+    "stock": 40,
+    "isActive": true
+  },
+  {
+    "name": "Gas Cylinder Trolley with Wheels",
+    "description": "A sturdy cylinder trolley designed to make moving compatible domestic LPG cylinders easier. Features wheels and a supporting base for convenient transportation.",
+    "price": 18000,
+    "discountPrice": 16500,
+    "category": "650a10000000000000000005",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=Gas+Cylinder+Trolley",
+        "publicId": "veraj/products/gas-cylinder-trolley",
+        "isPrimary": true
+      }
+    ],
+    "stock": 22,
+    "isActive": true
+  },
+  {
+    "name": "Gas Burner Replacement Head",
+    "description": "A replacement burner head designed for compatible gas cookers. Helps restore proper burner operation when fitted to the correct cooker model.",
+    "price": 5500,
+    "discountPrice": 5000,
+    "category": "650a10000000000000000005",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=Burner+Replacement+Head",
+        "publicId": "veraj/products/burner-replacement-head",
+        "isPrimary": true
+      }
+    ],
+    "stock": 55,
+    "isActive": true
+  },
+  {
+    "name": "Universal Gas Cooker Ignition Lighter",
+    "description": "A handheld gas cooker ignition lighter designed to provide a convenient way to ignite compatible gas burners without using traditional matches.",
+    "price": 3500,
+    "discountPrice": 3000,
+    "category": "650a10000000000000000005",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=Gas+Ignition+Lighter",
+        "publicId": "veraj/products/gas-ignition-lighter",
+        "isPrimary": true
+      }
+    ],
+    "stock": 75,
+    "isActive": true
+  },
+  {
+    "name": "Gas Cylinder Protective Base Stand",
+    "description": "A durable supporting stand designed for compatible LPG cylinders. Helps keep cylinders upright and stable on suitable flat surfaces.",
+    "price": 7500,
+    "discountPrice": null,
+    "category": "650a10000000000000000005",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=Cylinder+Base+Stand",
+        "publicId": "veraj/products/cylinder-base-stand",
+        "isPrimary": true
+      }
+    ],
+    "stock": 38,
+    "isActive": true
+  },
+  {
+    "name": "Gas Cooker Burner Support Grate",
+    "description": "A replacement metal burner support grate designed for compatible tabletop gas cookers. Provides a stable surface for supporting cooking pots and pans.",
+    "price": 6000,
+    "discountPrice": 5500,
+    "category": "650a10000000000000000005",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=Burner+Support+Grate",
+        "publicId": "veraj/products/burner-support-grate",
+        "isPrimary": true
+      }
+    ],
+    "stock": 44,
+    "isActive": true
+  },
+  {
+    "name": "LPG Gas Leak Detector Alarm",
+    "description": "An electronic LPG gas leak detector designed to provide an audible warning when gas concentrations reach its configured detection threshold. Requires correct installation and regular testing.",
+    "price": 22000,
+    "discountPrice": 20000,
+    "category": "650a10000000000000000005",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=Gas+Leak+Detector",
+        "publicId": "veraj/products/gas-leak-detector",
+        "isPrimary": true
+      }
+    ],
+    "stock": 20,
+    "isActive": true
+  },
+  {
+    "name": "Gas Cylinder Valve Replacement Kit",
+    "description": "A replacement valve kit intended for compatible LPG cylinder models. Must be installed and tested by a qualified LPG professional.",
+    "price": 10500,
+    "discountPrice": 9500,
+    "category": "650a10000000000000000005",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=Cylinder+Valve+Kit",
+        "publicId": "veraj/products/cylinder-valve-kit",
+        "isPrimary": true
+      }
+    ],
+    "stock": 16,
+    "isActive": true
+  },
+  {
+    "name": "Four Burner Stainless Steel Gas Cooker",
+    "description": "A spacious four burner stainless steel gas cooker designed for family kitchens and frequent cooking. Features multiple burners for preparing different meals simultaneously.",
+    "price": 78000,
+    "discountPrice": 74000,
+    "category": "650a10000000000000000002",
+    "images": [
+      {
+        "url": "https://placehold.co/800x800?text=Four+Burner+Cooker",
+        "publicId": "veraj/products/four-burner-cooker",
+        "isPrimary": true
+      }
+    ],
+    "stock": 12,
     "isActive": true
   }
 ]

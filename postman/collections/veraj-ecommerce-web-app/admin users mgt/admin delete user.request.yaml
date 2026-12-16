@@ -1,8 +1,8 @@
 $kind: http-request
-url: 127.0.0.1:8000/api/v1/admin/users/6b14dfdf019aa0bdb8650a8c
+url: 127.0.0.1:8000/api/v1/admin/users/6b210d42ab5a3456e47620d9
 method: DELETE
 auth:
   type: bearer
   credentials:
-    token: "{{global}}"
+    token: "{{token}}"
 order: 4000

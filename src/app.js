@@ -44,16 +44,18 @@ app.use("/api/v1/auth", authRouter);
 //USERS ROUTES
 app.use("/api/v1/users", usersRouter);
 app.use("/api/v1/products", productRouter);
-app.use("/api/v1/orders", orderRouter);
 app.use("/api/v1/category", categoriesRouter);
+
+app.use("/api/v1/orders", orderRouter);
 app.use("/api/v1/cart", cartRouter);
 app.use("/api/v1/wishlist", wishlistRouter);
 
 //ADMIN ROUTES
 app.use("/api/v1/admin/users", adminUserMgtRouter);
-app.use("/api/v1/admin/products", adminProductRouter);
-app.use("/api/v1/admin/orders", adminOrderRouter);
 app.use("/api/v1/admin/category", adminCategoriesRouter);
+app.use("/api/v1/admin/products", adminProductRouter);
+
+app.use("/api/v1/admin/orders", adminOrderRouter);
 app.use("/api/v1/admin/cart", adminCartRouter);
 app.use("/api/v1/admin/wishlist", adminWishlistMgtRouter);
 

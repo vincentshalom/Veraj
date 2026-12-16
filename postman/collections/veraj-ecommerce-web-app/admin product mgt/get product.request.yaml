@@ -1,0 +1,8 @@
+$kind: http-request
+url: 127.0.0.1:8000/api/v1/admin/products/6b215e312abff03ed9dc7bdb
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 3000

@@ -1,6 +1,7 @@
 import { Product } from "../models/productModel.js";
 import { AppError } from "../utils/AppError.js";
 import { APIFeatures } from "../utils/ApiFeatures.js";
+import mongoose from "mongoose";
 
 //top rated products
 const topSixRatedProducts = async function (req, res, next) {};
@@ -24,7 +25,7 @@ const getAllProducts = async function (req, res, next) {
       .fieldLimit()
       .paginate();
 
-    const products = await questObject.find();
+    const products = await questObject.query;
 
     return res.status(200).json({
       status: "success",
@@ -33,32 +34,28 @@ const getAllProducts = async function (req, res, next) {
       data: { products },
     });
   } catch (error) {
-    next(new AppError(404, "Products not found"));
+    next(error);
   }
 };
 
 //FETCH A SINGLE PRODUCT
 const getProduct = async function (req, res, next) {
   try {
-    const id = req.params;
+    const { id } = req.params;
 
-    if (!id) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
       return next(new AppError(400, "Please provide a product ID"));
     }
 
     const product = await Product.findById(id);
 
-    if (!user) {
+    if (!product) {
       return next(new AppError(404, "Product not found"));
     }
 
     return res.status(200).json({
       status: "success",
-      time: new Date().toISOString(),
-      count: product.length,
-      data: {
-        product,
-      },
+      data: { product },
     });
   } catch (error) {
     next(error);

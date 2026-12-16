@@ -1,0 +1,11 @@
+$kind: http-request
+description: ""
+url: 127.0.0.1:8000/api/v1/users/account/me
+method: GET
+headers:
+  Authorization: Bearer {{json_web_token_1801}}
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 14000

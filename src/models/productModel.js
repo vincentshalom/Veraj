@@ -30,7 +30,7 @@ const productSchema = new mongoose.Schema(
       min: [0, "Discount price cannot be negative"],
       validate: {
         validator: function (value) {
-          return value === null || value < this.price;
+          return value == null || value < this.price;
         },
         message: "Discount price must be lower than the original price",
       },
@@ -42,7 +42,7 @@ const productSchema = new mongoose.Schema(
       required: [true, "Product category is required"],
     },
 
-    images: {
+    image: {
       type: [
         {
           url: {
@@ -58,7 +58,7 @@ const productSchema = new mongoose.Schema(
 
           isPrimary: {
             type: Boolean,
-            default: false,
+            default: true,
           },
         },
       ],

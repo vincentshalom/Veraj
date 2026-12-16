@@ -1,0 +1,8 @@
+$kind: http-request
+url: 127.0.0.1:8000/api/v1/admin/category/6b21209cc08d01a1221e9369
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 5000

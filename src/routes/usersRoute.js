@@ -8,6 +8,7 @@ router.use(authMiddleware.authenticate);
 router.use(authMiddleware.authorise("user"));
 
 //currently logged in user
+router.route("/account/me").get(users.loggedInUser);
 router.route("/me").patch(users.updateMe);
 
 export default router;

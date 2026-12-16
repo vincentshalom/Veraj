@@ -8,6 +8,6 @@ router.use(authMiddleware.authenticate);
 router.use(authMiddleware.authorise("admin"));
 
 router.route("/").get(adminWishlistController.getAllUsersWishlist);
-router.route("/:userid").get(adminWishlistController.getUserWishlist);
+router.route("/:userId").get(adminWishlistController.getUserWishlist);
 
 export default router;

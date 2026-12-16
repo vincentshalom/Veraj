@@ -7,8 +7,8 @@ const router = express.Router();
 router.use(authMiddleware.authenticate);
 router.use(authMiddleware.authorise("user"));
 
-router.route("/category").get(category.getAllCategories);
+router.route("/").get(category.getAllCategories);
 
-router.route("/category/:id").get(category.getCategory);
+router.route("/:id").get(category.getCategory);
 
 export default router;

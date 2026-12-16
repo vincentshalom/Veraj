@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import { User } from "../models/userModel.js";
 import { AppError } from "../utils/AppError.js";
 import { signJWT } from "../utils/jwtActions.js";
@@ -92,9 +93,13 @@ const deleteUser = async function (req, res, next) {
   try {
     const { id } = req.params;
 
-    if (!id) {
+    console.log(await User.findById(id));
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
       return next(new AppError(404, "User ID not found"));
     }
+
+    console.log(req.user._id, id);
 
     if (String(req.user._id) === String(id)) {
       return next(new AppError(400, "You cannot delete your account"));

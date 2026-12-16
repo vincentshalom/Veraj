@@ -1,4 +1,6 @@
 name: veraj dev env
 values:
-  - key: global
+  - key: token
+    secret: true
+  - key: userToken
     secret: true

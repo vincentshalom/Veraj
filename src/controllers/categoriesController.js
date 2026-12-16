@@ -1,10 +1,11 @@
+import mongoose from "mongoose";
 import { Category } from "../models/categoryModel.js";
 import { AppError } from "../utils/AppError.js";
 
 //FETCH ALL CATEGORIES
 const getAllCategories = async function (req, res, next) {
   try {
-    const categories = await Category.find();
+    const categories = await Category.find({ isActive: true });
 
     return res.status(200).json({
       status: "success",
@@ -20,9 +21,9 @@ const getAllCategories = async function (req, res, next) {
 //FETCH A SINGLE CATEGORY
 const getCategory = async function (req, res, next) {
   try {
-    const id = req.params;
+    const { id } = req.params;
 
-    if (!id) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
       return next(new AppError(400, "Please provide a category ID"));
     }
 

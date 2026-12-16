@@ -20,6 +20,6 @@ const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024, files: 1 },
 });
 
-const uploadImgMiddleware = upload.single("photo");
+const uploadImgMiddleware = upload.single("image");
 
 export default uploadImgMiddleware;

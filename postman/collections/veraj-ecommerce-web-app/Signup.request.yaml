@@ -5,15 +5,19 @@ body:
   type: json
   content: "{\r
 
-    \    \"firstName\": \"John\",\r
+    \    \"firstName\": \"Michael\",\r
 
-    \    \"lastName\": \"Doe\",\r
+    \    \"lastName\": \"Jackson\",\r
 
-    \    \"email\": \"johndoe@gmail.com\",\r
+    \    \"email\": \"mj@gmail.com\",\r
 
-    \    \"password\": \"Johndoe12345!\",\r
+    \    \"password\": \"MichaelJackson12345!\",\r
 
-    \    \"role\": \"admin\"\r
+    \    \"role\": \"user\"\r
 
     }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
 order: 4000

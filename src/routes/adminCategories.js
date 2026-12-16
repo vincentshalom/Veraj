@@ -8,12 +8,14 @@ const router = express.Router();
 router.use(authMiddleware.authenticate);
 router.use(authMiddleware.authorise("admin"));
 
-router.route("/").post(adminCategoryController.createCategory);
-// .get(category.getAllCategories)
+router
+  .route("/")
+  .get(adminCategoryController.getAllCategories)
+  .post(adminCategoryController.createCategory);
 
 router
   .route("/:id")
-  .get(category.getCategory)
+  .get(adminCategoryController.getCategory)
   .patch(adminCategoryController.updateCategory)
   .delete(adminCategoryController.deleteCategory);
 

@@ -7,13 +7,13 @@ body:
   type: json
   content: "{\r
 
-    \    \"firstName\": \"Michael\",\r
+    \    \"firstName\": \"Peter\",\r
 
-    \    \"lastName\": \"Jordan\",\r
+    \    \"lastName\": \"Parker\",\r
 
-    \    \"email\": \"michaeljordan@gmail.com\",\r
+    \    \"email\": \"peterparker@gmail.com\",\r
 
-    \    \"password\": \"Michaeljordan12345!\",\r
+    \    \"password\": \"PeterParker12345!\",\r
 
     \    \"role\": \"user\"\r
 
@@ -21,5 +21,5 @@ body:
 auth:
   type: bearer
   credentials:
-    token: "{{global}}"
+    token: "{{token}}"
 order: 3000

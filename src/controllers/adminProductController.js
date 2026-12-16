@@ -6,6 +6,45 @@ import { Category } from "../models/categoryModel.js";
 import cloudinary from "../config/cloudinary.js";
 import uploadToCloudinary from "../utils/uploadToCloudinary.js";
 
+//GET ALL PRODUCTS
+const getAllProducts = async function (req, res, next) {
+  try {
+    const products = await Product.find();
+    return res.status(200).json({
+      status: "success",
+      count: products.length,
+      data: { products },
+    });
+  } catch (error) {
+    console.log(error);
+    next(error);
+  }
+};
+
+//GET A SINGLE PRODUCT
+const getProduct = async function (req, res, next) {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return next(new AppError(400, "Invalid poduct ID"));
+    }
+    const product = await Product.findById(id);
+
+    if (!product) {
+      return next(new AppError(404, "Product not found"));
+    }
+
+    return res.status(200).json({
+      status: "success",
+      data: { product },
+    });
+  } catch (error) {
+    console.log(error);
+    next(error);
+  }
+};
+
 //CREATE NEW PRODUCT
 const createProduct = async function (req, res, next) {
   let imageToUpload = undefined;
@@ -94,14 +133,13 @@ const createProduct = async function (req, res, next) {
 
     imageToUpload = await uploadToCloudinary(req.file.buffer, "veraj/products");
 
-    //Create product
     const newProduct = await Product.create({
       name: name.trim(),
       description: description.trim(),
       price: productPrice,
       discountPrice: productDiscountPrice,
       category,
-      images: [{ url: imageToUpload.url, publicId: imageToUpload.publicId }],
+      image: [{ url: imageToUpload.url, publicId: imageToUpload.publicId }],
       stock: productStock,
     });
 
@@ -140,14 +178,18 @@ const createProduct = async function (req, res, next) {
 //UPDATE EXISTING PRODUCT
 const updateProduct = async function (req, res, next) {
   let imageToUpdate = undefined;
+
+  console.log("update product");
+
   try {
     const { id } = req.params;
 
+    // Validate product ID
     if (!mongoose.isValidObjectId(id)) {
       return next(new AppError(400, "Invalid Product ID"));
     }
 
-    //find existing product with that ID
+    // Find existing product
     const productFound = await Product.findById(id);
 
     if (!productFound) {
@@ -166,7 +208,7 @@ const updateProduct = async function (req, res, next) {
 
     const updates = {};
 
-    //validate product name
+    // Validate product name
     if (name !== undefined) {
       if (typeof name !== "string" || !name.trim()) {
         return next(new AppError(400, "Invalid product name"));
@@ -174,7 +216,7 @@ const updateProduct = async function (req, res, next) {
 
       const trimmedName = name.trim();
 
-      //check if there's a duplicate product by name
+      // Check for duplicate product name
       const duplicateProductByName = await Product.findOne({
         name: trimmedName,
         _id: { $ne: id },
@@ -183,18 +225,20 @@ const updateProduct = async function (req, res, next) {
       if (duplicateProductByName) {
         return next(new AppError(409, "Product name already exists"));
       }
+
       updates.name = trimmedName;
     }
 
-    //validate product description
+    // Validate product description
     if (description !== undefined) {
       if (typeof description !== "string" || !description.trim()) {
         return next(new AppError(400, "Invalid product description"));
       }
+
       updates.description = description.trim();
     }
 
-    //validate price
+    // Validate price
     if (price !== undefined) {
       if (String(price).trim() === "") {
         return next(new AppError(400, "Product price cannot be empty"));
@@ -209,17 +253,18 @@ const updateProduct = async function (req, res, next) {
       updates.price = productPrice;
     }
 
-    //validate stock
+    // Validate stock
     if (stock !== undefined) {
       const productStock = Number(stock);
 
       if (!Number.isInteger(productStock) || productStock < 0) {
         return next(new AppError(400, "Invalid product stock"));
       }
+
       updates.stock = productStock;
     }
 
-    //validate discount price
+    // Validate discount price
     if (discountPrice !== undefined) {
       let productDiscountPrice = null;
 
@@ -255,7 +300,7 @@ const updateProduct = async function (req, res, next) {
       );
     }
 
-    //validate category
+    // Validate category
     if (category !== undefined) {
       if (!mongoose.isValidObjectId(category)) {
         return next(new AppError(400, "Invalid category ID"));
@@ -270,7 +315,7 @@ const updateProduct = async function (req, res, next) {
       updates.category = category;
     }
 
-    //validate product active status
+    // Validate product active status
     if (isActive !== undefined) {
       if (!["true", "false", true, false].includes(isActive)) {
         return next(new AppError(400, "Invalid product status"));
@@ -279,52 +324,42 @@ const updateProduct = async function (req, res, next) {
       updates.isActive = isActive === true || isActive === "true";
     }
 
-    //handle new image upload
     if (req.file) {
       imageToUpdate = await uploadToCloudinary(
         req.file.buffer,
         "veraj/products",
       );
 
-      updates.images = [
+      updates.image = [
         {
           url: imageToUpdate.url,
           publicId: imageToUpdate.publicId,
+          isPrimary: true,
         },
       ];
     }
 
-    //test to ensure at least one update was supplied from the frontend
+    // Ensure at least one update field was supplied
     if (Object.keys(updates).length === 0) {
       return next(new AppError(400, "No valid update fields provided"));
     }
 
-    //update product
-    const updatedProduct = await Product.findByIdAndUpdate(
-      id,
-      { $set: updates },
-      { new: true, runValidators: true },
-    );
+    const oldPublicId = productFound.image?.[0]?.publicId;
 
-    if (!updatedProduct) {
-      return next(new AppError(404, "Product update not found"));
-    }
+    Object.assign(productFound, updates);
 
-    //Delete previous image after successful DB update to prevent stale product img
-    if (imageToUpdate) {
-      const oldPublicId = productFound.images?.[0]?.publicId;
+    const updatedProduct = await productFound.save();
 
-      if (oldPublicId) {
-        try {
-          await cloudinary.uploader.destroy(oldPublicId);
-        } catch (cleanupError) {
-          return next(
-            new AggregateError(
-              [cleanupError],
-              "Product updated successfully, but the old Cloudinary image could not be deleted",
-            ),
-          );
-        }
+    // Delete old Cloudinary image after successful database update
+    if (
+      imageToUpdate &&
+      oldPublicId &&
+      oldPublicId !== imageToUpdate.publicId
+    ) {
+      try {
+        await cloudinary.uploader.destroy(oldPublicId);
+      } catch (cleanupError) {
+        console.error("Old Cloudinary image cleanup failed:", cleanupError);
       }
     }
 
@@ -335,6 +370,7 @@ const updateProduct = async function (req, res, next) {
       data: { updatedProduct },
     });
   } catch (error) {
+    // Clean up newly uploaded image if the database update fails
     if (imageToUpdate?.publicId) {
       try {
         await cloudinary.uploader.destroy(imageToUpdate.publicId);
@@ -347,10 +383,12 @@ const updateProduct = async function (req, res, next) {
         );
       }
     }
+
     if (error.code === 11000) {
       return next(new AppError(409, "Product already exists"));
     }
-    next(error);
+
+    return next(error);
   }
 };
 
@@ -407,6 +445,8 @@ const deleteProduct = async function (req, res, next) {
 };
 
 export const adminProductController = {
+  getAllProducts,
+  getProduct,
   createProduct,
   updateProduct,
   deleteProduct,

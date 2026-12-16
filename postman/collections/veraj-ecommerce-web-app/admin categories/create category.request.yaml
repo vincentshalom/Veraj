@@ -21,9 +21,9 @@ body:
 
     \    \"isActive\": true\r
 
-    }"
+    \  }"
 auth:
   type: bearer
   credentials:
-    token: "{{global}}"
+    token: "{{token}}"
 order: 1000

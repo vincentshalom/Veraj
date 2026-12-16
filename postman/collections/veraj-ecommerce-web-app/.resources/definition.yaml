@@ -13,3 +13,12 @@ variables:
   - key: bearer_token_0n7g
     secret: true
     disabled: false
+  - key: bearer_token_0e2z
+    secret: true
+    disabled: false
+  - key: bearer_token_0nnr
+    secret: true
+    disabled: false
+  - key: json_web_token_1801
+    secret: true
+    disabled: false

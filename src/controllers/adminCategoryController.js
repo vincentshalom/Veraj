@@ -1,32 +1,71 @@
+import mongoose from "mongoose";
 import { Category } from "../models/categoryModel.js";
 import { AppError } from "../utils/AppError.js";
 
+//GET ALL CATEGORIES
+
+const getAllCategories = async function (req, res, next) {
+  try {
+    const categories = await Category.find();
+
+    return res.status(200).json({
+      status: "success",
+      count: categories.length,
+      data: {
+        categories,
+      },
+    });
+  } catch (error) {
+    console.log(error);
+    next(error);
+  }
+};
+
+const getCategory = async function (req, res, next) {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return next(new AppError(400, "Invalid category ID"));
+    }
+
+    const category = await Category.findById(id);
+
+    if (!category) {
+      return next(new AppError(400, "Category not found"));
+    }
+
+    return res.status(200).json({
+      status: "success",
+      data: { category },
+    });
+  } catch (error) {
+    console.log(error);
+    next(error);
+  }
+};
+
 //CREATE NEW CATEGORY
 const createCategory = async function (req, res, next) {
-  console.log(`Admin creating category`);
   try {
     const { name, description, image, isActive } = req.body;
 
-    if (!name || !description || !image || !isActive) {
+    if (Object.keys(req.body).length === 0) {
       return next(new AppError(400, "Category fields are still empty"));
     }
 
     const category = await Category.findOne({ name });
 
-    console.log(category);
-
     if (category) {
       return next(new AppError(400, "Category already exist"));
     }
 
-    const newCategory = await Product.create({
+    const newCategory = await Category.create({
       name,
       description,
       image,
       isActive,
     });
-
-    console.log(newCategory);
 
     if (!newCategory) {
       return next(new AppError(400, "Failed to create new category"));
@@ -45,24 +84,35 @@ const createCategory = async function (req, res, next) {
 //UPDATE EXISTING CATEGORY
 const updateCategory = async function (req, res, next) {
   try {
-    const id = req.params;
+    const { id } = req.params;
 
-    if (!id) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
       return next(new AppError(404, "Category ID not found"));
     }
 
-    const { name, description, image, isActive } = req.body;
+    if (Object.keys(req.body).length === 0) {
+      return next(new AppError(400, "Provide at least one field to update"));
+    }
+
+    const allowedFields = [
+      "name",
+      "description",
+      "image",
+      "parentCategory",
+      "isActive",
+    ];
+
+    const updateData = {};
+
+    for (const field of allowedFields) {
+      if (req.body[field] !== undefined) {
+        updateData[field] = req.body[field];
+      }
+    }
 
     const updatedCategory = await Category.findByIdAndUpdate(
-      { id },
-      {
-        $set: {
-          name,
-          description,
-          image,
-          isActive,
-        },
-      },
+      id,
+      { $set: updateData },
       { new: true, runValidators: true },
     );
 
@@ -83,9 +133,9 @@ const updateCategory = async function (req, res, next) {
 //DELETE CATEGORY
 const deleteCategory = async function (req, res, next) {
   try {
-    const id = req.params;
+    const { id } = req.params;
 
-    if (!id) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
       return next(new AppError(404, "Category ID not found"));
     }
 
@@ -106,6 +156,8 @@ const deleteCategory = async function (req, res, next) {
 };
 
 export const adminCategoryController = {
+  getAllCategories,
+  getCategory,
   createCategory,
   updateCategory,
   deleteCategory,

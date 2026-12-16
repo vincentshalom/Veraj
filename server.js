@@ -3,12 +3,12 @@ import "./dns-test.js";
 import dotenv from "dotenv";
 import path from "path";
 
-// import crypto from "crypto";
-// console.log(crypto.randomBytes(32).toString("hex"));
-
 const dir = import.meta.dirname;
 
 dotenv.config({ path: path.join(dir, "config.env") });
+
+// import crypto from "crypto";
+// console.log(crypto.randomBytes(32).toString("hex"));
 
 import app from "./src/app.js";
 import { dbConnect } from "./src/config/dbConnection.js";

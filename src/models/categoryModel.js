@@ -11,18 +11,18 @@ const categorySchema = new mongoose.Schema(
       maxlength: [80, "Category name cannot exceed 80 characters"],
     },
 
-    slug: {
-      type: String,
-      unique: true,
-      lowercase: true,
-      trim: true,
-    },
-
     description: {
       type: String,
       trim: true,
       required: [true, "Please provide a product description"],
       maxlength: [500, "Description cannot exceed 500 characters"],
+    },
+
+    slug: {
+      type: String,
+      unique: true,
+      lowercase: true,
+      trim: true,
     },
 
     image: {

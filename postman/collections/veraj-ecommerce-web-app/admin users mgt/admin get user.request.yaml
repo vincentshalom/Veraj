@@ -1,10 +1,10 @@
 $kind: http-request
-url: 127.0.0.1:8000/api/v1/admin/users/6b14a56210c5e29e39e2ea0d
+url: 127.0.0.1:8000/api/v1/admin/users/6b2103dde89008a8c1332d43
 method: GET
 headers:
   Authorization: "{{bearer_token_0n7g}}"
 auth:
   type: bearer
   credentials:
-    token: "{{global}}"
+    token: "{{token}}"
 order: 2000
