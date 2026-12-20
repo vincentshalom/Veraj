@@ -61,16 +61,16 @@ const userSchema = new mongoose.Schema(
 
 //Signup: Encrypt user password on acct creation
 userSchema.pre("save", async function () {
-  //check if this document is new
-  if (!this.isNew) {
-    this.passwordChangedAt = new Date(Date.now() - 1000);
-  }
-
   //check if the the password has been previously modfied
   if (!this.isModified("password")) return;
 
   //hash password
   this.password = await bcrypt.hash(this.password, 14);
+
+  //check if this document is new
+  if (!this.isNew) {
+    this.passwordChangedAt = new Date(Date.now() - 1000);
+  }
 });
 
 //login test: check if password provided is match
